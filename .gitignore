@@ -2,3 +2,5 @@ gnuski
 stage/
 dist/
 *.o
+build/
+gnuski.exe

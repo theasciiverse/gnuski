@@ -6,7 +6,18 @@
 # Leaves ./gnuski. Upstream's Makefile is one gcc line; its variables are
 # overridden here rather than patched.
 set -eu
-if [ -f /etc/alpine-release ]; then
+if [ -n "${MSYSTEM:-}" ]; then
+  # Windows (MSYS2): against PDCurses in the console, linked statically
+  # (asciiverse/win-pdcurses.sh); asciiverse/win/ncurses.h stands in for
+  # <ncurses.h>, and winpthreads gives clock_gettime()
+  sh asciiverse/win-pdcurses.sh
+  pdc=$(cygpath -m "$PWD/build/pdcurses"); aw=$(cygpath -m "$PWD/asciiverse")
+  rm -f gnuski.exe
+  "${CC:-cc}" -std=gnu11 -O2 -DPDC_WIDE -DPDC_FORCE_UTF8 -I"$pdc" -I"$aw/win" \
+    -include "$aw/win-compat.h" -o gnuski.exe main.c objects.c "$pdc/pdcurses.a" -static -lpthread
+  strip gnuski.exe
+  exit 0
+elif [ -f /etc/alpine-release ]; then
   apk add --no-cache build-base ncurses-dev ncurses-static >/dev/null
   libs="-static -lncursesw"
 else

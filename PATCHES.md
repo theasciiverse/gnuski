@@ -52,4 +52,14 @@ tagged `0.3`.
 
 - What 0.3 never had: the Abominable Snow Man its readme mentions, tricks
   (Space), "Style" points and a way to win. A crash ends the run; q quits.
-- No Windows build.
+
+## Windows (since v0.3-av.2)
+
+- Windows x64 and ARM64 (`x86_64-pc-windows-gnu`, `aarch64-pc-windows-gnu`):
+  built in MSYS2 with clang against PDCurses 3.9 (`asciiverse/win-pdcurses.sh`,
+  pinned by its commit), which draws in the Windows console, linked
+  statically; the game's source is unchanged. `asciiverse/win/ncurses.h`
+  stands in for `<ncurses.h>`, `asciiverse/win-compat.h` (included first)
+  for what MinGW's C library lacks, and winpthreads gives `clock_gettime()`.
+- macOS: both architectures are built on the Intel runner (`-arch`), since
+  the arm64 runners were often not available.
